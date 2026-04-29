@@ -1,0 +1,6 @@
+{
+  "name": "AgroPulse: Smart Farmer Advisor",
+  "description": "An AI-powered application for farmers to predict best crops, yield, and market prices while tracking weather and pests.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["AI Crop Advisor", "Yield Prediction", "Market Analysis", "Pest Monitoring"]
+}

@@ -1,0 +1,61 @@
+{
+  "entities": {
+    "userProfiles": {
+      "title": "User Profile",
+      "description": "Stores farmer user information.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "location": { "type": "string" },
+        "totalLand": { "type": "number" },
+        "primaryCrops": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["uid", "name", "email"]
+    },
+    "loans": {
+      "title": "Loan Request",
+      "description": "Farmer loan applications.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "amount": { "type": "number" },
+        "purpose": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "repaymentTerm": { "type": "number" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["userId", "amount", "status"]
+    },
+    "drivers": {
+      "title": "Driver Profile",
+      "description": "Transport drivers for crops.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "vehicleType": { "type": "string" },
+        "vehicleNumber": { "type": "string" },
+        "rating": { "type": "number" },
+        "phone": { "type": "string" },
+        "currentLocation": { "type": "string" },
+        "isAvailable": { "type": "boolean" }
+      },
+      "required": ["name", "vehicleType", "phone"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "userProfiles",
+      "description": "User profile data."
+    },
+    "loans/{loanId}": {
+      "schema": "loans",
+      "description": "Loan requests."
+    },
+    "drivers/{driverId}": {
+      "schema": "drivers",
+      "description": "Available drivers."
+    }
+  }
+}
